@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -6,15 +7,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>simple-calculator</artifactId>
+    <artifactId>second-assessment</artifactId>
     <version>1.0.0</version>
-    <name>Simple Calculator</name>
+    <name>Second Assessment</name>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.10.2</junit.version>
-        <sonar.projectKey>simple-calculator</sonar.projectKey>
+        <sonar.projectKey>second-assessment</sonar.projectKey>
     </properties>
 
     <dependencies>
@@ -27,10 +28,9 @@
     </dependencies>
 
     <build>
-        <finalName>simple-calculator-1.0.0</finalName>
+        <finalName>second-assessment-1.0.0</finalName>
 
         <plugins>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -65,13 +65,11 @@
                 </configuration>
             </plugin>
 
-            <!-- SonarQube Maven Plugin -->
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
                 <version>5.1.0.4751</version>
             </plugin>
-
         </plugins>
     </build>
 
