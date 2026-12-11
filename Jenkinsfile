@@ -13,7 +13,6 @@ pipeline {
     }
 
     stages {
-
         stage('SCM Checkout') {
             steps {
                 echo 'Checking out Simple Calculator source code...'
@@ -30,14 +29,12 @@ pipeline {
 
         stage('Clean and Compile') {
             steps {
-                echo 'Compiling Java source code...'
                 bat 'mvn clean compile'
             }
         }
 
         stage('JUnit Tests') {
             steps {
-                echo 'Running calculator test cases...'
                 bat 'mvn test'
             }
             post {
@@ -48,9 +45,16 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=simple-calculator'
+                }
+            }
+        }
+
         stage('Package') {
             steps {
-                echo 'Creating executable JAR...'
                 bat 'mvn package -DskipTests'
             }
         }
@@ -67,11 +71,9 @@ pipeline {
         success {
             echo 'SUCCESS: Simple Calculator CI completed.'
         }
-
         failure {
             echo 'FAILED: Check Console Output.'
         }
-
         always {
             echo 'Jenkins pipeline execution finished.'
         }
